@@ -64,9 +64,14 @@ async function fetchWhoisServer(tld) {
     }
 
     const html = await response.text();
-    const whoisMatch = html.match(/<b>WHOIS Server:<\/b>\s*([^\s<]+)/i);
+    // IANA's legacy markup used `<b>WHOIS Server:</b> host`; the 2026 redesign
+    // moved it into a label div followed by a value div.
+    const whoisMatch =
+      html.match(/<b>WHOIS Server:<\/b>\s*([^\s<]+)/i) ||
+      html.match(/>\s*WHOIS Server\s*<\/div>\s*<div[^>]*>\s*([^\s<]+)/i);
 
-    if (whoisMatch) {
+    // The redesigned page prints "-" when a TLD has no WHOIS server.
+    if (whoisMatch && whoisMatch[1].trim() !== '-') {
       return { tld, server: whoisMatch[1].trim(), error: null };
     }
 
