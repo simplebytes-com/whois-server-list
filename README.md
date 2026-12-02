@@ -1,7 +1,7 @@
 # WHOIS Server List - Complete TLD WHOIS Servers JSON Database
 
 ![Last Updated](https://img.shields.io/badge/Last%20Updated-2026--12--02-blue)
-![TLDs](https://img.shields.io/badge/TLDs-824+-green)
+![TLDs](https://img.shields.io/badge/TLDs-1280+-green)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 ![Auto Sync](https://img.shields.io/badge/Auto%20Sync-2x%20Weekly-orange)
 
